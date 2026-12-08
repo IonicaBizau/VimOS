@@ -2,7 +2,6 @@
   "name": "vimos",
   "version": "2.0.0",
   "description": "Desktop environment based on VIM only",
-  "main": "lib/index.js",
   "scripts": {
     "setup": "sh installation/main.sh"
   },
@@ -17,7 +16,10 @@
     "environment",
     "vimos",
     "vim",
-    "ubuntu"
+    "ubuntu",
+    "debian",
+    "arch",
+    "macos"
   ],
   "bugs": {
     "url": "https://github.com/IonicaBizau/VimOS/issues"
@@ -29,18 +31,9 @@
     "license_year": "2014\n"
   },
   "files": [
-    "bin/",
-    "app/",
-    "lib/",
-    "dist/",
-    "src/",
-    "scripts/",
-    "resources/",
-    "menu/",
-    "cli.js",
-    "index.js",
-    "bloggify.js",
-    "bloggify.json",
-    "bloggify/"
+    "installation/",
+    "start/",
+    "usr/",
+    "vimos/"
   ]
 }

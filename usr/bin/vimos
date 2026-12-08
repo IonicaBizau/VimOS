@@ -1,2 +1,20 @@
-x-session-manager &
-gnome-terminal --hide-menubar --window --full-screen -t "VimOS" -x "/home/$USER/.vimos/start.sh"
+#!/bin/sh
+
+START="$HOME/.vimos/start.sh"
+
+if [ "$(uname)" = "Darwin" ]; then
+    # macOS: run in the current terminal, or open a new Terminal.app window
+    # when started outside a terminal (e.g. from Finder or Spotlight).
+    # Press Ctrl-Cmd-F to make the window full screen.
+    if [ -t 0 ] && [ -t 1 ]; then
+        exec "$START"
+    fi
+    exec open -a Terminal "$START"
+fi
+
+# Linux: start the session manager, if the system has one (Debian/Ubuntu)
+if command -v x-session-manager > /dev/null; then
+    x-session-manager &
+fi
+
+gnome-terminal --hide-menubar --window --full-screen -t "VimOS" -- "$START"

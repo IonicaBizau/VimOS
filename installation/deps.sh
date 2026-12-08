@@ -1,33 +1,36 @@
-#!/bin/bash
+#!/bin/sh
 
-# git
-if ! which git > /dev/null; then
-    echo "> Installing git ..."
-    sudo apt-get install git -y
-fi
+# Install a package using the available package manager
+install_pkg() {
+    if [ "$(uname)" = "Darwin" ] && command -v brew > /dev/null; then
+        brew install "$1"
+    elif command -v apt-get > /dev/null; then
+        sudo apt-get install "$1" -y
+    elif command -v pacman > /dev/null; then
+        sudo pacman -S --needed --noconfirm "$1"
+    else
+        echo "> Cannot install $1: no supported package manager found (brew, apt-get, pacman). Please install it manually."
+        return 1
+    fi
+}
 
-# gnome-terminal
-if ! which gnome-terminal > /dev/null; then
-    echo "> Installing gnome-terminal ..."
-    sudo apt-get install gnome-terminal -y
-fi
+# Install a package if the given command is missing: need <command> [package]
+need() {
+    if ! command -v "$1" > /dev/null; then
+        echo "> Installing ${2:-$1} ..."
+        install_pkg "${2:-$1}"
+    fi
+}
 
-# screen
-if ! which screen > /dev/null; then
-    echo "> Installing screen ..."
-    sudo apt-get install screen -y
-fi
+need git
+need screen
+need elinks
+need vim
 
-# elinks
-if ! which elinks > /dev/null; then
-    echo "> Installing elinks ..."
-    sudo apt-get install elinks -y
-fi
-
-# vim
-if ! which vim > /dev/null; then
-    echo "> Installing VIM ..."
-    sudo apt-get install vim -y
+# On Linux, VimOS runs in a full screen gnome-terminal.
+# On macOS it uses Terminal.app, which is already installed.
+if [ "$(uname)" != "Darwin" ]; then
+    need gnome-terminal
 fi
 
 # TODO Other apps

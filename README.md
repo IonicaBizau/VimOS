@@ -43,6 +43,21 @@
 
 [![vimos](http://i.imgur.com/lcyypKl.png)](#)
 
+## :cloud: Installation
+
+VimOS works on Debian/Ubuntu (`apt-get`), Arch Linux and its derivatives (`pacman`), and macOS ([Homebrew](https://brew.sh)). It needs Vim 8.1 or newer.
+
+```sh
+git clone https://github.com/IonicaBizau/VimOS.git
+cd VimOS
+npm run setup # or: sh installation/main.sh
+```
+
+The setup script installs the missing dependencies (`git`, `screen`, `elinks`, `vim` and, on Linux, `gnome-terminal`).
+
+ - **Linux:** a *VimOS* session is added to your login screen. Log out, choose *VimOS* and log in.
+ - **macOS:** run `vimos` in a terminal (or it opens a new Terminal window when started elsewhere). Press <kbd>Ctrl</kbd>-<kbd>Cmd</kbd>-<kbd>F</kbd> for full screen.
+
 
 
 

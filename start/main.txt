@@ -28,14 +28,15 @@
 
                                                        2014
 
-Lorem impedit laudantium voluptate deleniti velit, deleniti nobis eius quis! Eius magni pariatur possimus
-accusantium voluptas minima vero asperiores natus, consectetur! Ut laudantium adipisci eius facilis reprehenderit
-explicabo mollitia quod?
+Welcome to VimOS, a desktop environment built around VIM.
 
-Lorem impedit laudantium voluptate deleniti velit, deleniti nobis eius quis! Eius magni pariatur possimus
-accusantium voluptas minima vero asperiores natus, consectetur! Ut laudantium adipisci eius facilis reprehenderit
-explicabo mollitia quod?
+    The window below is a shell (running in `screen`). Use it to run any command.
 
-Lorem impedit laudantium voluptate deleniti velit, deleniti nobis eius quis! Eius magni pariatur possimus
-accusantium voluptas minima vero asperiores natus, consectetur! Ut laudantium adipisci eius facilis reprehenderit
-explicabo mollitia quod?
+    CTRL-W w        move between the windows
+    CTRL-W N        scroll the shell output (press `i` to type again)
+    :terminal       open another shell
+    :e <file>       edit a file
+    elinks <url>    browse the web from the shell
+    :qa!            quit VimOS
+
+Happy hacking!
