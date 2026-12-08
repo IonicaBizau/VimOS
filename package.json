@@ -31,9 +31,20 @@
     "license_year": "2014\n"
   },
   "files": [
-    "installation/",
-    "start/",
-    "usr/",
-    "vimos/"
-  ]
+    "bin/",
+    "app/",
+    "lib/",
+    "dist/",
+    "src/",
+    "scripts/",
+    "resources/",
+    "menu/",
+    "cli.js",
+    "index.js",
+    "index.d.ts",
+    "bloggify.js",
+    "bloggify.json",
+    "bloggify/"
+  ],
+  "main": "lib/index.js"
 }
