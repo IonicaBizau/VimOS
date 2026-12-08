@@ -1,6 +1,6 @@
 {
   "name": "vimos",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Desktop environment based on VIM only",
   "scripts": {
     "setup": "sh installation/main.sh"
